@@ -6,7 +6,10 @@ import {
   InvoiceScheduleRepository,
   type NewScheduleRun,
 } from '../domain/invoice-schedule.repository';
-import { ScheduleRunner } from './schedule-runner.service';
+import {
+  ScheduleRunner,
+  fillMonthPlaceholders,
+} from './schedule-runner.service';
 import { captureRuntimeException } from '@/infra/observability/sentry-reporter';
 
 jest.mock('@/infra/observability/sentry-reporter', () => ({
@@ -669,5 +672,30 @@ describe('ScheduleRunner.runDue: NF-e schedules', () => {
     const result = await runner.runDue(run);
     expect(result.errors).toBe(1);
     expect(s.props.attempts).toBe(0);
+  });
+});
+
+describe('fillMonthPlaceholders', () => {
+  it('fills {MES}/{ANO} from the run date and keeps the rest', () => {
+    const input = {
+      amount: 4000,
+      service: {
+        code: '140201',
+        description: 'MÊS {MES}/{ANO} - VENCIMENTO: 25/{MES}/{ANO}',
+      },
+    };
+    expect(fillMonthPlaceholders(input, '2027-01-20')).toEqual({
+      amount: 4000,
+      service: {
+        code: '140201',
+        description: 'MÊS 01/2027 - VENCIMENTO: 25/01/2027',
+      },
+    });
+    expect(input.service.description).toContain('{MES}'); // stored body untouched
+  });
+
+  it('leaves input without a description as is', () => {
+    const input = { amount: 100 };
+    expect(fillMonthPlaceholders(input, '2027-01-20')).toBe(input);
   });
 });

@@ -32,6 +32,23 @@ import {
 
 export const SCHEDULE_TENANT_PAGE_SIZE = 'SCHEDULE_TENANT_PAGE_SIZE';
 
+/**
+ * Fills `{MES}` and `{ANO}` in the service description with the month and year of the run
+ * (`today`, YYYY-MM-DD), so "REFERENTE AO MÊS {MES}/{ANO}" reads right every month.
+ */
+export function fillMonthPlaceholders(
+  input: Record<string, unknown>,
+  today: string,
+): Record<string, unknown> {
+  const service = input.service as { description?: unknown } | undefined;
+  if (typeof service?.description !== 'string') return input;
+  const [ano, mes] = today.split('-');
+  const description = service.description
+    .replaceAll('{MES}', mes)
+    .replaceAll('{ANO}', ano);
+  return { ...input, service: { ...service, description } };
+}
+
 export interface RunSummary {
   issued: number;
   failed: number;
@@ -249,7 +266,7 @@ export class ScheduleRunner {
     try {
       const prepared = await this.invoices.prepareEmissionInEnvironment(
         {
-          ...schedule.props.invoiceInput,
+          ...fillMonthPlaceholders(schedule.props.invoiceInput, today),
           competenceDate: today,
         } as CreateInvoiceDto,
         tenantId,
