@@ -104,10 +104,8 @@ describe("landing FAQ", () => {
     expect(buildLlmsTxt(locale)).toContain(`https://www.corvo.tech/${locale}/docs/municipalities`);
   });
 
-  it("is the last section of the landing, right before the footer", () => {
+  it("is not on this instance's landing, nor are the open-source and use-case sections", () => {
     const source = readFileSync(join(__dirname, "..", "components/landing/landing-page.tsx"), "utf8");
-    expect(source.indexOf("<FaqSection")).toBeGreaterThan(source.indexOf("<UseCases"));
-    expect(source.indexOf("<FaqSection")).toBeLessThan(source.indexOf("<Footer"));
-    expect(source.slice(source.indexOf("<FaqSection"), source.indexOf("<Footer"))).not.toMatch(/<(Pricing|Hero|UseCases|SdksSection)/);
+    expect(source).not.toMatch(/<(FaqSection|OpenSourceSection|UseCases|Pricing|FreeTrial)\b/);
   });
 });
