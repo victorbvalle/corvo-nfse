@@ -1571,7 +1571,9 @@
       "configureCompany": "Ver configuração da empresa",
       "openCompany": "Abrir a empresa",
       "purchaseOrder": "Nº do pedido",
-      "notes": "Observações na nota"
+      "notes": "Observações na nota",
+      "emailSubject": "Assunto do e-mail",
+      "emailMessage": "Mensagem do e-mail"
     },
     "placeholders": {
       "reference": "pedido-12345",
@@ -1585,7 +1587,9 @@
       "serviceCode": "010701",
       "municipalityCode": "3550308",
       "purchaseOrder": "PO-4521",
-      "notes": "Parcela 2 de 3 do contrato 12/2026"
+      "notes": "Parcela 2 de 3 do contrato 12/2026",
+      "emailSubject": "Nota fiscal do mês",
+      "emailMessage": "Bom dia! Segue a nota fiscal deste mês."
     },
     "needsDecision": "{count, plural, one {# nota precisa da sua decisão} other {# notas precisam da sua decisão}}",
     "needsDecisionAction": "Ver e resolver",
@@ -1603,6 +1607,8 @@
       "serviceCodeFallback": "Opcional. Sem código na nota nem na empresa, usamos {code} (10.09, representação). Escolha o código da sua atividade.",
       "purchaseOrder": "Pedido, ordem de compra ou ordem de serviço que o cliente pediu para constar na nota. Não muda nenhum imposto.",
       "notes": "Texto livre impresso na nota, como parcela ou número do contrato. Não muda nenhum imposto.",
+      "emailSubject": "Se ficar vazio, o assunto é \"Nome da empresa - Sua nota fiscal nº ...\".",
+      "emailMessage": "Abre o e-mail no lugar da saudação padrão. Depois dela vêm o número, o valor e os links do PDF e do XML.",
       "savedCustomer": "Cliente já usado em outra nota. Preenchemos o nome para você.",
       "registryCustomer": "Preenchemos nome e cidade com os dados públicos do CNPJ. Confira antes de emitir. O e-mail você informa."
     },
@@ -3700,6 +3706,10 @@
       "customerEmail": "E-mail do cliente",
       "customerHint": "O cliente é opcional. Ao preencher qualquer campo, o CPF ou CNPJ passa a ser obrigatório.",
       "sendEmail": "Enviar a nota por e-mail ao cliente",
+      "emailSubject": "Assunto do e-mail (opcional)",
+      "emailSubjectPlaceholder": "Nota fiscal do mês",
+      "emailMessage": "Mensagem do e-mail (opcional)",
+      "emailMessagePlaceholder": "Bom dia! Segue a nota fiscal deste mês.",
       "create": "Criar agenda",
       "save": "Salvar alterações",
       "required": "Obrigatório",

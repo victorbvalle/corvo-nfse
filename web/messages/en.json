@@ -1571,7 +1571,9 @@
       "configureCompany": "View company setup",
       "openCompany": "Open the company",
       "purchaseOrder": "Purchase order",
-      "notes": "Notes on the invoice"
+      "notes": "Notes on the invoice",
+      "emailSubject": "E-mail subject",
+      "emailMessage": "E-mail message"
     },
     "placeholders": {
       "reference": "order-12345",
@@ -1585,7 +1587,9 @@
       "serviceCode": "010701",
       "municipalityCode": "3550308",
       "purchaseOrder": "PO-4521",
-      "notes": "Instalment 2 of 3, contract 12/2026"
+      "notes": "Instalment 2 of 3, contract 12/2026",
+      "emailSubject": "This month's invoice",
+      "emailMessage": "Good morning! Here is this month's invoice."
     },
     "needsDecision": "{count, plural, one {# invoice needs your decision} other {# invoices need your decision}}",
     "needsDecisionAction": "Review and resolve",
@@ -1603,6 +1607,8 @@
       "serviceCodeFallback": "Optional. With no code on the invoice or the company, we use {code} (10.09, representation). Pick your own activity code.",
       "purchaseOrder": "Purchase order or service order number the customer asked to see on the invoice. It changes no tax.",
       "notes": "Free text printed on the invoice, such as the instalment or contract number. It changes no tax.",
+      "emailSubject": "Left empty, the subject is \"Company name - Sua nota fiscal nº ...\".",
+      "emailMessage": "Opens the e-mail in place of the default greeting. The number, amount and PDF and XML links follow it.",
       "savedCustomer": "You have invoiced this customer before, so we filled in the name.",
       "registryCustomer": "We filled in the name and city from the public CNPJ registry. Check them before issuing. You provide the email."
     },
@@ -3700,6 +3706,10 @@
       "customerEmail": "Customer email",
       "customerHint": "The customer is optional. When you fill any field, the tax ID is required.",
       "sendEmail": "Email the note to the customer",
+      "emailSubject": "E-mail subject (optional)",
+      "emailSubjectPlaceholder": "This month's invoice",
+      "emailMessage": "E-mail message (optional)",
+      "emailMessagePlaceholder": "Good morning! Here is this month's invoice.",
       "create": "Create schedule",
       "save": "Save changes",
       "required": "Required",

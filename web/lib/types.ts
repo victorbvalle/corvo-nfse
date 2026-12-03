@@ -500,6 +500,8 @@ export type CreateInvoiceInput = ({ companyTaxId: string; companyId?: string } |
   deduction?: number;
   /** Email the invoice to customer.email once the documents are ready. */
   email?: boolean;
+  /** Subject and opening text of that e-mail; without them the defaults are used. */
+  options?: { email?: { send: boolean; subject?: string; message?: string } };
 }
 export interface InvoiceEvent {
   id: string; invoiceId: string; from: InvoiceStatus | null;

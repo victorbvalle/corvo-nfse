@@ -313,6 +313,28 @@ describe('nfse_issue simple inputs', () => {
     });
   });
 
+  it('passes the e-mail subject and message the person asked for', async () => {
+    const { emit, handler } = setup();
+    await handler(
+      {
+        company_tax_id: '11222333000181',
+        amount: 100,
+        customer: { tax_id: '11222333000181', email: 'fin@x.com' },
+        send_email: true,
+        email_subject: ' Nota fiscal do mês ',
+        email_message: 'Bom dia, financeiro.',
+      },
+      context,
+    );
+    expect(dtoOf(emit).options).toEqual({
+      email: {
+        send: true,
+        subject: 'Nota fiscal do mês',
+        message: 'Bom dia, financeiro.',
+      },
+    });
+  });
+
   it('treats an empty customer as an anonymous consumer', async () => {
     const { emit, handler } = setup();
     await handler(

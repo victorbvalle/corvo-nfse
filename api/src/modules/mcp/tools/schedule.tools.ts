@@ -109,6 +109,16 @@ export const SCHEDULE_UPDATE_TOOL = {
         },
       },
       send_email: { type: 'boolean' },
+      email_subject: {
+        type: 'string',
+        description:
+          'Subject of the e-mail to the customer. Send an empty text to go back to the default.',
+      },
+      email_message: {
+        type: 'string',
+        description:
+          'Opening text of the e-mail to the customer. Send an empty text to go back to the default.',
+      },
       service_code: { type: 'string' },
       municipality_code: { type: 'string' },
       ends_on: {
@@ -272,11 +282,24 @@ function invoicePatch(p: ScheduleUpdateInput, stored: Body): Body | undefined {
         ? { municipalityCode: p.municipality_code }
         : {}),
     };
-  if (p.send_email !== undefined)
-    patch.options = {
-      ...(stored.options as Body | undefined),
-      email: { send: p.send_email },
-    };
+  if (
+    p.send_email !== undefined ||
+    p.email_subject !== undefined ||
+    p.email_message !== undefined
+  ) {
+    const options = (stored.options as Body | undefined) ?? {};
+    const email: Body = { ...(options.email as Body | undefined) };
+    if (p.send_email !== undefined) email.send = p.send_email;
+    for (const [key, value] of [
+      ['subject', p.email_subject],
+      ['message', p.email_message],
+    ] as const) {
+      if (value === undefined) continue;
+      if (value.trim()) email[key] = value.trim();
+      else delete email[key];
+    }
+    patch.options = { ...options, email };
+  }
   return Object.keys(patch).length > 0 ? patch : undefined;
 }
 

@@ -54,7 +54,10 @@ export function ScheduleForm({ open, onClose, companies, schedule, onSaved }: Pr
   const [name, setName] = useState(String(customer.name ?? ""));
   const [taxId, setTaxId] = useState(maskTaxId(String(customer.taxId ?? "")));
   const [email, setEmail] = useState(String(customer.email ?? ""));
-  const [sendEmail, setSendEmail] = useState(Boolean(sub(sub(stored, "options"), "email").send));
+  const storedEmail = sub(sub(stored, "options"), "email");
+  const [sendEmail, setSendEmail] = useState(Boolean(storedEmail.send));
+  const [emailSubject, setEmailSubject] = useState(typeof storedEmail.subject === "string" ? storedEmail.subject : "");
+  const [emailMessage, setEmailMessage] = useState(typeof storedEmail.message === "string" ? storedEmail.message : "");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [apiError, setApiError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -79,6 +82,13 @@ export function ScheduleForm({ open, onClose, companies, schedule, onSaved }: Pr
     return Object.keys(body).length > 0 ? body : undefined;
   };
 
+  /** The e-mail options as the API stores them: subject and text only when written. */
+  const emailBody = () => ({
+    send: sendEmail,
+    ...(emailSubject.trim() ? { subject: emailSubject.trim() } : {}),
+    ...(emailMessage.trim() ? { message: emailMessage.trim() } : {}),
+  });
+
   const createPayload = (): CreateScheduleInput => ({
     companyId,
     amount: toNumber(amount),
@@ -90,7 +100,7 @@ export function ScheduleForm({ open, onClose, companies, schedule, onSaved }: Pr
     options: {
       type: recurring ? "RECURRING" : "SCHEDULE",
       ...(recurring ? { recurrence: { frequency, ...(endsOn ? { endsOn } : {}) } } : {}),
-      ...(sendEmail ? { email: { send: true } } : {}),
+      ...(sendEmail ? { email: { ...emailBody(), send: true } } : {}),
     },
   });
 
@@ -107,7 +117,8 @@ export function ScheduleForm({ open, onClose, companies, schedule, onSaved }: Pr
     const now = customerBody() ?? {};
     if (!isNfe && JSON.stringify(now) !== JSON.stringify(Object.fromEntries(Object.entries(customer).filter(([k]) => ["name", "taxId", "email"].includes(k) && customer[k])))) invoice.customer = { ...customer, ...now };
     const options = sub(stored, "options");
-    if (!isNfe && sendEmail !== Boolean(sub(options, "email").send)) invoice.options = { ...options, email: { send: sendEmail } };
+    // The whole e-mail object is sent: the API replaces `options` as one piece.
+    if (!isNfe && JSON.stringify(emailBody()) !== JSON.stringify({ send: Boolean(storedEmail.send), ...(storedEmail.subject ? { subject: storedEmail.subject } : {}), ...(storedEmail.message ? { message: storedEmail.message } : {}) })) invoice.options = { ...options, email: emailBody() };
     if (Object.keys(invoice).length > 0) patch.invoice = invoice;
     if (recurring && frequency !== schedule?.frequency) patch.frequency = frequency;
     if (recurring && endsOn !== (schedule?.endsOn ?? "")) patch.endsOn = endsOn || null;
@@ -215,6 +226,16 @@ export function ScheduleForm({ open, onClose, companies, schedule, onSaved }: Pr
           <input type="checkbox" checked={sendEmail} onChange={(e) => setSendEmail(e.target.checked)} />
           {t("form.sendEmail")}
         </label>
+        {sendEmail && (
+          <div className="grid gap-5">
+            <Field label={t("form.emailSubject")}>
+              {(c) => <input {...c} type="text" maxLength={200} placeholder={t("form.emailSubjectPlaceholder")} value={emailSubject} onChange={(e) => setEmailSubject(e.target.value)} />}
+            </Field>
+            <Field label={t("form.emailMessage")}>
+              {(c) => <textarea {...c} className="field resize-y" rows={2} maxLength={2000} placeholder={t("form.emailMessagePlaceholder")} value={emailMessage} onChange={(e) => setEmailMessage(e.target.value)} />}
+            </Field>
+          </div>
+        )}
         </>)}
         {apiError && <p role="alert" className="text-[13px] text-danger">{apiError}</p>}
         <div className="flex justify-end gap-3">

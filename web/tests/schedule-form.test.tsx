@@ -164,6 +164,24 @@ describe("ScheduleForm: edit", () => {
     expect(mocks.update).toHaveBeenCalledWith("s1", { endsOn: null, frequency: "WEEKLY" });
   });
 
+  it("keeps the e-mail subject and message, and edits them as one piece", async () => {
+    mocks.update.mockResolvedValue(saved);
+    const base = existing();
+    const withText = { ...base, invoice: { ...base.invoice, options: { email: { send: true, subject: "Monthly invoice", message: "Good morning." } } } };
+    renderForm(withText);
+    expect(field(/^E-mail subject/).value).toBe("Monthly invoice");
+    expect(field(/^E-mail message/).value).toBe("Good morning.");
+    type(/^Amount/, "200");
+    submit(/Save changes/);
+    await waitFor(() => expect(mocks.update).toHaveBeenCalledWith("s1", { invoice: { amount: 200 } }));
+
+    cleanup(); mocks.update.mockClear();
+    renderForm(withText);
+    type(/^E-mail message/, "");
+    submit(/Save changes/);
+    await waitFor(() => expect(mocks.update).toHaveBeenCalledWith("s1", { invoice: { options: { email: { send: true, subject: "Monthly invoice" } } } }));
+  });
+
   it("saving with nothing changed does not call the API", async () => {
     renderForm(existing());
     submit(/Save changes/);

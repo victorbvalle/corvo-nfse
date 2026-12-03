@@ -167,6 +167,10 @@ export class NfseIssueInput {
   @IsOptional() @IsDateString() recurrence_ends_on?: string;
 
   @IsOptional() @IsBoolean() send_email?: boolean;
+  /** Subject of the e-mail to the customer; empty keeps the default. */
+  @IsOptional() @IsString() @MaxLength(200) email_subject?: string;
+  /** Opening text of the e-mail to the customer; empty keeps the default. */
+  @IsOptional() @IsString() @MaxLength(2000) email_message?: string;
 
   // Omitted classification fields inherit the company defaults.
   @IsOptional() @IsString() service_code?: string;
@@ -311,6 +315,10 @@ export class ScheduleUpdateInput extends ScheduleIdInput {
   @Type(() => CustomerInput)
   customer?: CustomerInput;
   @IsOptional() @IsBoolean() send_email?: boolean;
+  /** Subject of the e-mail to the customer; empty keeps the default. */
+  @IsOptional() @IsString() @MaxLength(200) email_subject?: string;
+  /** Opening text of the e-mail to the customer; empty keeps the default. */
+  @IsOptional() @IsString() @MaxLength(2000) email_message?: string;
   @IsOptional() @IsString() service_code?: string;
   @IsOptional() @IsString() municipality_code?: string;
   /** YYYY-MM-DD, or null to remove the deadline. */

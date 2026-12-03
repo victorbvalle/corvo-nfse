@@ -297,6 +297,16 @@ export const NFSE_ISSUE_PROPERTIES = {
     type: 'boolean',
     description: 'Email the authorized invoice to the customer.',
   },
+  email_subject: {
+    type: 'string',
+    description:
+      'Optional subject of the e-mail sent to the customer (with send_email). Only when the person asks for one; without it the default subject is used.',
+  },
+  email_message: {
+    type: 'string',
+    description:
+      'Optional opening text of that e-mail, in place of the default greeting; the note details and download links follow it. Only when the person asks for one.',
+  },
   service_code: {
     type: 'string',
     description:
@@ -476,7 +486,15 @@ export function toCreateInvoiceDto(params: NfseIssueInput): CreateInvoiceDto {
             email:
               params.send_email === undefined
                 ? undefined
-                : { send: params.send_email },
+                : {
+                    send: params.send_email,
+                    ...(params.email_subject?.trim()
+                      ? { subject: params.email_subject.trim() }
+                      : {}),
+                    ...(params.email_message?.trim()
+                      ? { message: params.email_message.trim() }
+                      : {}),
+                  },
           }
         : undefined,
   };

@@ -177,6 +177,23 @@ describe('schedule MCP tools', () => {
     });
   });
 
+  it('schedule_update sets the e-mail subject and message, and an empty text removes one', async () => {
+    const stored = schedule();
+    stored.props.invoiceInput.options = {
+      email: { send: true, subject: 'Antigo', message: 'Olá' },
+    };
+    const service = build(stored);
+    await createScheduleUpdateHandler(service)(
+      { schedule_id: ID, email_subject: 'Nota fiscal do mês', email_message: '' },
+      ctx(),
+    );
+    expect(service.update).toHaveBeenCalledWith(ID, TENANT, {
+      invoice: {
+        options: { email: { send: true, subject: 'Nota fiscal do mês' } },
+      },
+    });
+  });
+
   it('schedule_update rejects a purchase order longer than the DPS accepts', async () => {
     const service = build();
     await expect(

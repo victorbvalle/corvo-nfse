@@ -90,6 +90,9 @@ export default function NewInvoicePage() {
     deduction: "",
     purchaseOrder: "",
     notes: "",
+    // Optional subject and opening text of the e-mail to the customer; empty uses the default.
+    emailSubject: "",
+    emailMessage: "",
     // Customer abroad: replaces the CPF/CNPJ and the Brazilian address.
     abroad: "",
     foreignTaxId: "",
@@ -214,6 +217,14 @@ export default function NewInvoicePage() {
     finally { setLoadingMore(false); }
   }
 
+  /** The e-mail options when the person wrote a subject or text; otherwise the plain `email` flag is enough. */
+  function emailOptions(): { send: true; subject?: string; message?: string } | undefined {
+    const subject = form.emailSubject.trim();
+    const message = form.emailMessage.trim();
+    if (!sendEmail || (!subject && !message)) return undefined;
+    return { send: true, ...(subject ? { subject } : {}), ...(message ? { message } : {}) };
+  }
+
   function buildInput(amount: number, externalId: string) {
     const keptAddress = copiedAddress && copiedAddress.taxId === form.customerTaxId ? copiedAddress.fields : undefined;
     return {
@@ -254,6 +265,7 @@ export default function NewInvoicePage() {
       notes: form.notes.trim() || undefined,
       competenceDate: form.competenceDate,
       email: sendEmail,
+      ...(emailOptions() ? { options: { email: emailOptions() } } : {}),
     };
   }
 
@@ -270,7 +282,7 @@ export default function NewInvoicePage() {
       ...(input.deduction ? { deduction: input.deduction } : {}),
       ...(input.purchaseOrder ? { purchaseOrder: input.purchaseOrder } : {}),
       ...(input.notes ? { notes: input.notes } : {}),
-      options: { type: "RECURRING", recurrence: { frequency, ...(endsOn ? { endsOn } : {}) }, ...(sendEmail ? { email: { send: true } } : {}) },
+      options: { type: "RECURRING", recurrence: { frequency, ...(endsOn ? { endsOn } : {}) }, ...(sendEmail ? { email: emailOptions() ?? { send: true } } : {}) },
     };
   }
 
@@ -537,6 +549,16 @@ export default function NewInvoicePage() {
                 <span className="block text-[12.5px] text-text-4">{isLive ? t("sendEmail.hint") : t("sendEmail.hintTest")}</span>
               </span>
             </label>
+            {sendEmail && (
+              <>
+                <Field label={t("fields.emailSubject")} optionalLabel={t("fields.optional")} hint={t("hints.emailSubject")}>
+                  {(c) => <input {...c} type="text" maxLength={200} placeholder={t("placeholders.emailSubject")} value={form.emailSubject} onChange={set("emailSubject")} autoComplete="off" />}
+                </Field>
+                <Field label={t("fields.emailMessage")} optionalLabel={t("fields.optional")} hint={t("hints.emailMessage")}>
+                  {(c) => <textarea {...c} className="field resize-y" rows={2} maxLength={2000} placeholder={t("placeholders.emailMessage")} value={form.emailMessage} onChange={set("emailMessage")} />}
+                </Field>
+              </>
+            )}
             </div>
           </Section>
 
