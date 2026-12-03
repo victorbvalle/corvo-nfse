@@ -12,7 +12,6 @@ const navLinks: { key: string; href: string; locale?: string }[] = [
   { key: "product", href: "#agents" },
   { key: "integrations", href: "/integrations" },
   { key: "docs", href: "/docs" },
-  { key: "pricing", href: "#pricing" },
   // The blog exists in Portuguese only, so it always opens /pt/blog.
   { key: "blog", href: "/blog", locale: "pt" },
 ];

@@ -967,7 +967,7 @@
     "badge": "Infraestrutura de notas fiscais para desenvolvedores",
     "title": "Emita nota fiscal por API ou por agente de IA.",
     "subtitle": "Envie os dados da venda e a Corvo emite a nota fiscal da sua empresa MEI ou do Simples Nacional no Brasil: NFS-e (serviço) e, em teste, NF-e e NFC-e (produto). Use pela API ou peça ao Claude e ao Cursor (via MCP).",
-    "startFree": "Começar grátis",
+    "startFree": "Começar",
     "viewDocs": "Ver documentação",
     "mono": "As 5 primeiras notas são grátis. Sem cartão de crédito."
   },
@@ -977,7 +977,7 @@
     "docs": "Docs",
     "pricing": "Preços",
     "signIn": "Entrar",
-    "startFree": "Começar grátis",
+    "startFree": "Começar",
     "blog": "Blog",
     "github": "GitHub"
   },
@@ -3574,7 +3574,7 @@
       "customer": "Maria Souza",
       "email": "Enviada por e-mail ao cliente"
     },
-    "cta": "Começar grátis",
+    "cta": "Começar",
     "guide": "Ver o guia de integrações",
     "refund": {
       "title": "Teve reembolso?",

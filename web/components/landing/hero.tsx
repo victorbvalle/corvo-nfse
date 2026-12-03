@@ -70,10 +70,6 @@ export function Hero() {
               {t("viewDocs")}
             </a>
           </motion.div>
-
-          <motion.p variants={fadeUp} className="font-mono text-xs text-text-4">
-            {t("mono")}
-          </motion.p>
         </motion.div>
 
         <div className="mt-12 w-full min-w-0 lg:absolute lg:bottom-[-24px] lg:right-0 lg:mt-0 lg:w-[440px]">

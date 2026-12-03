@@ -64,7 +64,7 @@ describe("landing integrations", () => {
 
   it("sends people to sign up and to the integrations guide in their language", () => {
     wrap("en", <IntegrationsSection />);
-    expect(screen.getByRole("link", { name: "Start free" }).getAttribute("href")).toBe("/login?mode=signup");
+    expect(screen.getByRole("link", { name: "Get started" }).getAttribute("href")).toBe("/login?mode=signup");
     expect(screen.getByRole("link", { name: /Read the integrations guide/ }).getAttribute("href")).toBe("/en/docs/payment-integrations");
   });
 });

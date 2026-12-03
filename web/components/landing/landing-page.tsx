@@ -1,8 +1,6 @@
 import { Nav } from "@/components/landing/nav";
 import { Hero } from "@/components/landing/hero";
 import { DashboardShowcase } from "@/components/landing/dashboard-showcase";
-import { FreeTrial } from "@/components/landing/free-trial";
-import { Pricing } from "@/components/landing/pricing";
 import { FlowSection } from "@/components/landing/flow-section";
 import { AgentsSection } from "@/components/landing/agents-section";
 import { IntegrationsSection } from "@/components/landing/integrations-section";
@@ -33,8 +31,6 @@ export function LandingPage() {
         <IntegrationsSection />
         <SdksSection />
         <OpenSourceSection />
-        <FreeTrial />
-        <Pricing />
         <ScrollReveal>
           <UseCases />
         </ScrollReveal>

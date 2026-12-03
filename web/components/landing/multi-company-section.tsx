@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Facet } from "@/components/ui/facet";
 
-const items = ["companies", "perCompany", "documents", "limits", "consumption"] as const;
+const items = ["companies", "perCompany", "documents", "consumption"] as const;
 
 export function MultiCompanySection() {
   const t = useTranslations("MultiCompany");

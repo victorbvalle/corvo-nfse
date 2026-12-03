@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Facet } from "@/components/ui/facet";
 import { REPO_URL, SELF_HOSTING_URL } from "@/lib/repo";
 
-const ROWS = ["price", "operator", "data", "updates", "setup", "support"] as const;
+const ROWS = ["operator", "data", "updates", "setup", "support"] as const;
 
 // Same commands as the "Local testing" section of SELF_HOSTING.md.
 const COMMANDS = [

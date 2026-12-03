@@ -3,7 +3,6 @@ import { setRequestLocale } from "next-intl/server";
 import { LandingPage } from "@/components/landing/landing-page";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqPageJsonLd } from "@/lib/landing-faq";
-import { paidPlanOffers } from "@/lib/pricing-jsonld";
 import { SITE_COPY, SITE_URL, pageMetadata, pageUrl, seoLocale } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -58,16 +57,6 @@ export default async function Page({ params }: Props) {
             "Webhooks and XML/PDF delivery by email",
             "AI agents through MCP",
           ],
-    offers: [
-      {
-        "@type": "Offer",
-        name: locale === "pt" ? "5 notas grátis" : "5 invoices free",
-        price: "0",
-        priceCurrency: "BRL",
-        url: pageUrl(locale),
-      },
-      ...paidPlanOffers(locale),
-    ],
   };
 
   return (

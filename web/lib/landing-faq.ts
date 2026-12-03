@@ -14,8 +14,6 @@ export const FAQ_ITEMS = [
   { id: "issues", path: "/docs" },
   // The three types of invoice: the answer links to the NF-e page and, as a second link, to the NFC-e page.
   { id: "types", path: "/nf-e", extra: { path: "/nfc-e" } },
-  // The visible link goes to the pricing section of the landing; machines get the landing itself.
-  { id: "companies", path: "", anchor: "#pricing" },
   { id: "payments", path: "/docs/payment-integrations" },
   // The SDK answer also covers the MCP server for AI agents, so it carries a second link.
   { id: "sdks", path: "/docs/sdks", extra: { path: "/docs/mcp" } },

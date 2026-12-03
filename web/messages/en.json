@@ -967,7 +967,7 @@
     "badge": "Tax invoice infrastructure for developers",
     "title": "Issue invoices through an API or an AI agent.",
     "subtitle": "Send the sale data and Corvo issues the invoice for your MEI or Simples Nacional company in Brazil: NFS-e (services) and, in test mode, NF-e and NFC-e (goods). Use the API, or ask Claude and Cursor (via MCP).",
-    "startFree": "Start free",
+    "startFree": "Get started",
     "viewDocs": "View documentation",
     "mono": "Your first 5 invoices are free. No credit card required."
   },
@@ -977,7 +977,7 @@
     "docs": "Docs",
     "pricing": "Pricing",
     "signIn": "Sign in",
-    "startFree": "Start free",
+    "startFree": "Get started",
     "blog": "Blog",
     "github": "GitHub"
   },
@@ -3574,7 +3574,7 @@
       "customer": "Maria Souza",
       "email": "Emailed to the customer"
     },
-    "cta": "Start free",
+    "cta": "Get started",
     "guide": "Read the integrations guide",
     "refund": {
       "title": "Got a refund?",
