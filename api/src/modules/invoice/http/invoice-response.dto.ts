@@ -245,7 +245,7 @@ export class InvoiceResponseDto {
     properties: { send: { type: 'boolean' } },
     description: 'Whether the e-mail to the customer was requested.',
   })
-  emailSnapshot?: { send?: boolean };
+  emailSnapshot?: { send?: boolean; subject?: string; message?: string };
 
   @ApiProperty({
     type: String,

@@ -84,7 +84,7 @@ export class InvoiceOrmEntity {
   pendingEmission?: Record<string, unknown> | null;
 
   @Column({ name: 'email_snapshot', type: 'jsonb', nullable: true })
-  emailSnapshot?: { send?: boolean };
+  emailSnapshot?: { send?: boolean; subject?: string; message?: string };
 
   @Column({ name: 'external_id', type: 'varchar', length: 100, nullable: true })
   externalId?: string;

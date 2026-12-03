@@ -282,8 +282,8 @@ function invoiceEmailLayout(input: {
 <table role="presentation" width="100%" style="background:#f5f5f5"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="100%" style="max-width:520px">
 <tr><td style="padding:28px;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px">
-<p style="margin:0 0 4px;font-size:16px;line-height:1.5;color:#111827">${escapeHtml(input.greeting)}</p>
-<p style="margin:0;font-size:18px;font-weight:700;line-height:1.4;color:#111827">${escapeHtml(input.headline)}</p>
+<p style="margin:0 0 4px;font-size:16px;line-height:1.5;color:#111827;white-space:pre-line">${escapeHtml(input.greeting)}</p>
+${input.headline ? `<p style="margin:0;font-size:18px;font-weight:700;line-height:1.4;color:#111827">${escapeHtml(input.headline)}</p>` : ''}
 ${divider}
 <table role="presentation" width="100%" style="border-collapse:collapse">${rowsHtml}</table>
 ${divider}
@@ -293,7 +293,7 @@ ${downloadButtonsHtml(input.links, '#111827')}
 <tr><td style="padding:16px 8px 0;font-size:12px;line-height:1.5;color:#9ca3af;text-align:center">${escapeHtml(input.footer)}</td></tr>
 </table></td></tr></table></body></html>`;
   const text = [
-    `${input.greeting}\n${input.headline}`,
+    [input.greeting, input.headline].filter(Boolean).join('\n'),
     input.rows.map((r) => `${r.label}: ${r.value}`).join('\n'),
     `${input.service.description}: ${input.service.amount}`,
     downloadLinksText(input.links),
@@ -322,6 +322,10 @@ export function nfseDocumentsReadyEmail(input: {
   protocol?: string | null;
   links: DownloadLinksInput;
   isTest: boolean;
+  /** Replaces the default subject. */
+  subject?: string;
+  /** Replaces the greeting and headline. */
+  message?: string;
 }): RenderedEmail {
   const company = senderDisplayName(input.companyName);
   const rows: InvoiceEmailRow[] = [
@@ -332,11 +336,14 @@ export function nfseDocumentsReadyEmail(input: {
   const protocol = input.protocol?.trim();
   if (protocol)
     rows.push({ label: 'Protocolo de autorização', value: protocol });
-  const subject = `${company} - Sua nota fiscal nº ${singleLine(input.number)}`;
+  const subject = input.subject?.trim()
+    ? singleLine(input.subject)
+    : `${company} - Sua nota fiscal nº ${singleLine(input.number)}`;
+  const message = input.message?.trim();
   return invoiceEmailLayout({
     subject: input.isTest ? `[TESTE] ${subject}` : subject,
-    greeting: invoiceGreeting(input.customerName),
-    headline: 'Você recebeu uma nota fiscal',
+    greeting: message || invoiceGreeting(input.customerName),
+    headline: message ? '' : 'Você recebeu uma nota fiscal',
     rows,
     service: {
       description: truncate(input.description, SERVICE_MAX),

@@ -373,7 +373,11 @@ export class InvoiceService {
         requestHash,
         substitution,
         scheduledFor: normalized.scheduledFor,
-        email: { send: normalized.emailSend },
+        email: {
+          send: normalized.emailSend,
+          subject: dto.options?.email?.subject?.trim() || undefined,
+          message: dto.options?.email?.message?.trim() || undefined,
+        },
         companyId: normalized.companyId,
         externalId: normalized.externalId,
         customer: normalized.customer

@@ -211,6 +211,27 @@ describe('email templates', () => {
     ).not.toContain('[TESTE]');
   });
 
+  it('uses the subject and opening text the issuer chose', () => {
+    const email = nfseDocumentsReadyEmail({
+      ...nfse,
+      isTest: false,
+      subject: 'Nota fiscal do mês',
+      message: 'Bom dia, financeiro. Segue a nota fiscal desse mês.',
+    });
+    expect(email.subject).toBe('Nota fiscal do mês');
+    expect(email.text).toMatch(
+      /^Bom dia, financeiro\. Segue a nota fiscal desse mês\.\n\n/,
+    );
+    expect(email.text).not.toContain('Você recebeu uma nota fiscal');
+    expect(email.text).toContain('Número: 42');
+    expect(email.text).toContain(nfse.links.pdf);
+    expect(email.html).toContain('Bom dia, financeiro.');
+    expect(
+      nfseDocumentsReadyEmail({ ...nfse, isTest: true, subject: 'Nota' })
+        .subject,
+    ).toBe('[TESTE] Nota');
+  });
+
   it('writes the invoice email as the issuing company, not as Corvo', () => {
     const email = nfseDocumentsReadyEmail({
       ...nfse,

@@ -416,6 +416,26 @@ export class ServiceDto {
 
 export class EmailOptionsDto {
   @IsOptional() @IsBoolean() send?: boolean;
+
+  @ApiPropertyOptional({
+    example: 'Nota fiscal do mês',
+    description:
+      'Subject of the e-mail to the customer. Without it: "<company> - Sua nota fiscal nº <number>".',
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  subject?: string;
+
+  @ApiPropertyOptional({
+    example: 'Bom dia, financeiro. Segue a nota fiscal desse mês.',
+    description:
+      'Opening text of the e-mail, in place of the default greeting. The note details and download links follow it.',
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(2000)
+  message?: string;
 }
 
 export type InvoiceEmissionType = 'IMMEDIATE' | 'SCHEDULE' | 'RECURRING';

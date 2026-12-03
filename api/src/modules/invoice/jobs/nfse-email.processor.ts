@@ -120,6 +120,8 @@ export class NfseEmailProcessor extends WorkerHost {
         description: snapshot.serviceSnapshot.description,
         links,
         isTest: invoice.environment === 'test',
+        subject: snapshot.emailSnapshot?.subject,
+        message: snapshot.emailSnapshot?.message,
       });
 
       await this.emailProvider.send({

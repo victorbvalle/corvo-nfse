@@ -24,6 +24,13 @@ import type { ServiceFiscalInput } from './fiscal/normalized-invoice';
 
 export type LastEmailStatus = 'queued' | 'sent' | 'failed';
 
+/** Whether to e-mail the authorized note, and an optional subject and opening text for that e-mail. */
+export interface InvoiceEmailOptions {
+  send?: boolean;
+  subject?: string;
+  message?: string;
+}
+
 export interface CustomerSnapshot {
   /** Absent for anonymous consumers (no tomador document). */
   taxId?: string;
@@ -102,9 +109,7 @@ export interface InvoiceProps {
   fiscalSchemaVersion: string;
   issuedAt: Date | null;
   authorizedAt: Date | null;
-  emailSnapshot?: {
-    send?: boolean;
-  };
+  emailSnapshot?: InvoiceEmailOptions;
   lastErrorCode: string | null;
   lastErrorMessage: string | null;
   lastErrorProvider: string | null;
@@ -145,9 +150,7 @@ export interface CreateInvoiceInput {
   substitution?: { invoiceId: string; description: string };
   competenceDate: Date;
   scheduledFor?: Date;
-  email?: {
-    send?: boolean;
-  };
+  email?: InvoiceEmailOptions;
 }
 
 export class Invoice {
@@ -199,7 +202,13 @@ export class Invoice {
           : {}),
       },
       taxSnapshot: {},
-      emailSnapshot: input.email ? { send: input.email.send } : undefined,
+      emailSnapshot: input.email
+        ? {
+            send: input.email.send,
+            ...(input.email.subject ? { subject: input.email.subject } : {}),
+            ...(input.email.message ? { message: input.email.message } : {}),
+          }
+        : undefined,
       amount: input.amount,
       discount: input.discount,
       deduction: input.deduction,
